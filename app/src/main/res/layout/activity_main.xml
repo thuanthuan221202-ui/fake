@@ -52,6 +52,8 @@
                 android:inputType="textUri"
                 android:paddingHorizontal="12dp"
                 android:singleLine="true"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
                 android:textSize="14sp" />
 
             <Button
@@ -87,6 +89,8 @@
                 android:inputType="text"
                 android:paddingHorizontal="12dp"
                 android:singleLine="true"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
                 android:textSize="14sp" />
 
             <Button
@@ -135,6 +139,8 @@
                     android:background="@android:drawable/edit_text"
                     android:inputType="numberDecimal|numberSigned"
                     android:paddingHorizontal="12dp"
+                    android:textColor="#0F172A"
+                    android:textColorHint="#94A3B8"
                     android:textSize="14sp" />
             </LinearLayout>
 
@@ -161,6 +167,8 @@
                     android:background="@android:drawable/edit_text"
                     android:inputType="numberDecimal|numberSigned"
                     android:paddingHorizontal="12dp"
+                    android:textColor="#0F172A"
+                    android:textColorHint="#94A3B8"
                     android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>

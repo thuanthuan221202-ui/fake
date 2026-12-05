@@ -17,6 +17,7 @@ import org.json.JSONArray
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -79,8 +80,8 @@ class MainActivity : AppCompatActivity() {
 
         lvResults.setOnItemClickListener { _, _, position, _ ->
             val picked = searchResults.getOrNull(position) ?: return@setOnItemClickListener
-            etLat.setText(String.format("%.7f", picked.lat))
-            etLng.setText(String.format("%.7f", picked.lng))
+            etLat.setText(String.format(Locale.US, "%.7f", picked.lat))
+            etLng.setText(String.format(Locale.US, "%.7f", picked.lng))
             lvResults.visibility = View.GONE
             tvStatus.text = "Đã chọn tọa độ: ${picked.lat}, ${picked.lng}"
         }
@@ -186,8 +187,10 @@ class MainActivity : AppCompatActivity() {
             "https://$rawUrl"
         }
 
-        val lat = etLat.text.toString().trim().toDoubleOrNull()
-        val lng = etLng.text.toString().trim().toDoubleOrNull()
+        val latText = etLat.text.toString().trim().replace(',', '.')
+        val lngText = etLng.text.toString().trim().replace(',', '.')
+        val lat = latText.toDoubleOrNull()
+        val lng = lngText.toDoubleOrNull()
         val enabled = cbFakeEnabled.isChecked
 
         if (enabled && (lat == null || lng == null || lat < -90 || lat > 90 || lng < -180 || lng > 180)) {
@@ -197,8 +200,8 @@ class MainActivity : AppCompatActivity() {
 
         getSharedPreferences("fake_gps_prefs", MODE_PRIVATE).edit()
             .putString("url", url)
-            .putString("lat", etLat.text.toString().trim())
-            .putString("lng", etLng.text.toString().trim())
+            .putString("lat", latText)
+            .putString("lng", lngText)
             .putBoolean("enabled", enabled)
             .apply()
 
