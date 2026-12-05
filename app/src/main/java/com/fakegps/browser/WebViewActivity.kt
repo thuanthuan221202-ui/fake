@@ -54,7 +54,7 @@ class WebViewActivity : AppCompatActivity() {
 
         val overrideScript = buildOverrideScript(lat, lng)
 
-        if (enabled && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_JAVASCRIPT)) {
+        if (enabled && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             WebViewCompat.addDocumentStartJavaScript(webView, overrideScript, setOf("*"))
         }
 
