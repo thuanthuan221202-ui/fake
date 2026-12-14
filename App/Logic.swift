@@ -84,6 +84,9 @@ struct Combat {
     var shield = 0
     var weaken = false
     var bubble = Bubble()
+    var bossCrit=0,venom=0,burn=0,elemental=0,reduction=0,healCut=0
+    var noReflect=false
+    var afflicted=0,boost=0
     var hero=0,mp=100,ap=100,factor=5,crit=0,cool=0,wait=0,stun=0
     var enabled=true,broken=false
     var armor=0,attack=450,pierce=0,piercePct=0,bossReduction=0
@@ -104,7 +107,9 @@ struct Combat {
     }
     mutating func damageBoss(_ d:Int) -> Int {
         let guardValue=max(0,armor*(100-piercePct)/100-pierce)
-        let raw=Int.random(in:0..<100)<crit ? d*criticalBonus/100:d
+        let rate=crit+(boost>0 ? 15:0)
+        let bonus=criticalBonus+(boost>0 ? (stars==4 ? 35:20):0)
+        let raw=Int.random(in:0..<100)<rate ? d*bonus/100:d
         let amount=min(boss,max(0,raw*1000/(1000+guardValue)*(100-bossReduction)/100))
         boss -= amount
         return amount
@@ -125,18 +130,29 @@ struct Combat {
         let total = gems.reduce(0,+)
         mana = min(300,mana + (total*4 + gems[2]*12)*energy/100)
         rage = min(300,rage + (total*4 + gems[4]*12)*energy/100)
-        hp = min(maxHP,hp + (gems[5]*145 + gems[0]*45)*healing/100)
+        let mult=afflicted>0 ? (100-healCut):100
+        let restored=(gems[5]*145+gems[0]*45)*healing*mult/10000
+        hp=min(maxHP,hp+restored)
+        if hero==3021 && total>=5 {gain(1)}
+        if [3025,3033].contains(hero) {gain(gems.filter{$0>0}.count)}
         shield = min(maxHP,shield + gems[3]*120)
         return damageBoss(sword*(total + gems[1]*2)/3)
     }
     mutating func receive(_ raw:Int) -> (loss:Int, reflected:Int) {
-        let after = max(0,raw-defense) / (weaken ? 2:1)
+        let attackValue=Int.random(in:0..<100)<bossCrit ? raw*3/2:raw
+        let tick=afflicted>0 ? maxHP*venom/100+burn:0
+        let incoming=attackValue*(100+elemental)/100
+        let after=max(0,incoming-defense)*max(0,100-reduction)/100/(weaken ? 2:1)+tick
+        afflicted=(healCut+venom+burn)>0 ? 1:0
+        boost=max(0,boost-1)
         weaken=false
         let dealt = min(hp,max(0,after-shield))
         shield = max(0,shield-after)
         hp -= dealt
         let reflected = bubble.returnHit(dealt)
-        return (dealt,damageBoss(reflected))
+        let back=noReflect ? 0:min(boss,reflected)
+        boss-=back
+        return (dealt,back)
     }
 }
 
@@ -146,10 +162,13 @@ struct Technique {
     var rows:Bool { [3001,3008,3081,200024].contains(id) }
     var bomb:Bool { [3005,3018,200021].contains(id) }
     var cards:Bool { [2301,3013,3031].contains(id) }
+    var stars:Int = 0
     var count:Int {
+        if id==3014 {return stars>=3 ? 2:1}
+        if id==3018 {return stars>=4 ? 2:1}
         switch id {
-        case 3005,3018,3029:return 1
-        case 3007,3008,3012,3014,3016,3027,200025:return 2
+        case 3005,3029:return 1
+        case 3007,3008,3012,3016,3027,200025:return 2
         case 3001,3081,200021,200024:return 3
         default:return 0
         }
@@ -170,6 +189,7 @@ struct Technique {
     }
     var detail:String {
         if rows {return "Chọn \(count) hàng để thu toàn bộ đá."}
+        if [3012,3014,3018,3027,200025].contains(id) {return "Chọn "+String(count)+" ô nổ ngang và dọc."}
         if bomb {return "Chọn \(count) ô đặt bom. Nổ lan sang các ô kề."}
         if count>0 {return "Chạm \(count) ô để thu đá và gây sát thương."}
         if cards {return "Chọn tấn công, hồi máu hoặc tạo giáp."}
@@ -217,7 +237,10 @@ extension Combat {
             hp=min(maxHP,hp+amount/10)
             return amount
         }
-        if t.id != 3027 {gain(1)}
+        if t.id==200025 {boost=3}
+        if t.id==3014 && stars==4 && Int.random(in:0..<100)<30 {afflicted=0}
+        if t.id==3018 && Int.random(in:0..<100)<(stars>=3 ? 33:stars==2 ? 11:5) {weaken=true}
+        if t.id != 3027 {gain(t.id==3021 ? 2:1)}
         if [3027,3029].contains(t.id) && stacks>=10 {hp=min(maxHP,hp+maxHP/5)}
         var factor=self.factor
         if t.cards {

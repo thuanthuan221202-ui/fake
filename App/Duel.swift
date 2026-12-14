@@ -23,7 +23,7 @@ struct Duel:View {
     @State private var option=1
     @State private var forceStep=0
     let pulse=Timer.publish(every:0.24,on:.main,in:.common).autoconnect()
-    var technique:Technique {Technique(id:id)}
+    var technique:Technique {Technique(id:id,stars:game.stars)}
     var canPlay:Bool {!busy && !game.ended && !enemy}
     var body:some View {
         GeometryReader {g in
@@ -214,8 +214,12 @@ struct Duel:View {
                 let marked=technique.targets(picks)
                 picks=[]
                 if !marked.isEmpty {
-                    let gems=await resolve([],initial:marked)
-                    if id==3027 {game.gain(gems[2])}
+                    var gems=await resolve([],initial:marked)
+                    if [3012,3014,200025].contains(id) {gems[1]*=2}
+                    if id==3027 {
+                        game.gain(gems[2])
+                        if game.stacks>=10 {game.hp=min(game.maxHP,game.hp+game.maxHP/5)}
+                    }
                     total+=game.collect(gems)
                 }
                 damage=total
@@ -233,7 +237,8 @@ struct Duel:View {
                 let gems=await resolve(p)
                 serial+=1
                 action="att_1"
-                let raw=game.attack*(5+gems.reduce(0,+)+gems[1])/7
+                let weight=5+gems.reduce(0,+)+gems[1]
+                let raw=game.attack*weight/7
                 let result=game.receive(raw)
                 message="Mất \(result.loss) HP • Phản \(result.reflected) ST"
                 try? await Task.sleep(nanoseconds:1_350_000_000)

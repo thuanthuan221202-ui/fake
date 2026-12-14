@@ -26,19 +26,13 @@ enum World {
     static func rank(_ id:Int)->Int {pet(id).obj("star").num("max")}
     static func values(_ id:Int,_ level:Int,_ stars:Int)->[Int] {
         let p=pet(id), n=Double(max(0,min(level,cap(id))-1)), s=Double(min(rank(id),max(0,stars)))
-        let mul=Int((1000*pow(1.1+n/1000,n)).rounded())
+        let growth=pow(1.1+n/1000,n)
         let base=[p.num("hp",600),p.num("dmg",360),p.num("ar",50),p.num("crit",2)]+["m","e","w","f","g"].map{p.obj("resist").num($0)}
-        let rate=[1.06,1.01,1.07,1.10,1.05,1.05,1.05,1.05,1.05]
-        var v=base.indices.map{ j -> Int in
-            if s==0 {return base[j]*mul/1000}
-            let a=Double(base[j]*mul)/1000*pow(rate[j],s)
-            return j==0 ? Int(a.rounded()):Int(a)
+        let rate=[1.06,1.01,1.07,1.01,1.05,1.05,1.05,1.05,1.05]
+        return base.indices.map{ j -> Int in
+            let mul=Int((growth*pow(rate[j],s)*1000).rounded())
+            return base[j]*mul/1000 + (j==3 ? Int(s):0)
         }
-        if level==12 && stars==4 {
-            if [3010,3015,2301,3027,3029,3021,3014,3018,200025].contains(id){v[3]=[2:10,3:13,4:17][base[3]] ?? v[3]}
-        }
-        if level==12 && stars==2 && [2002,200022].contains(id){v[3]=8}
-        return v
     }
     static func chance(_ level:Int,_ stone:Int,_ count:Int)->Double {
         let weight=stone>level ? 7500.0 : 2500.0/pow(3.0,Double(level-stone))
@@ -59,6 +53,7 @@ extension Combat {
         if id==1207 || support==1207 {g.hp+=2000}
         if level==13 && [193,383].contains(id){g.hp+=1000;g.sword+=20}
         let ex=World.avatars.obj(avatar).obj("ex")
+        g.crit+=ex.num("crit");g.reduction=ex.num("reduce_dmg")
         g.hp+=ex.num("hp");g.sword+=ex.num("dmg");g.defense+=ex.num("ar")
         if support != id && World.pets[support] != nil {
             let sv=World.values(support,World.cap(support),0)
@@ -82,6 +77,22 @@ extension Combat {
             g.stackHP=b.num("buff_hp");g.stackATK=b.num("buff_atk")
             g.stackCap=stars>=3 ? b.num("max_buff_3star",b.num("max_buff")):b.num("max_buff")
         }
+        if id==3021 {g.stackHP=g.maxHP*3/100;g.stackCap=20}
+        let effects=enemy.obj("attack").rows("effect")
+        for e in effects {
+            let amount=e.num("v")
+            switch e.num("id") {
+            case 17:g.healCut=min(100,amount)
+            case 49:g.venom=min(25,amount)
+            case 55:g.burn=min(amount,g.maxHP/10)
+            case 7,9,10,11,12:
+                let keys=["m","e","w","f","g"]
+                if let k=keys.firstIndex(of:e.str("ele")) {g.elemental=max(0,amount-v[4+k]/5)}
+            default:break
+            }
+        }
+        g.noReflect=enemy.obj("passive").rows("effect").contains{$0.num("id")==38}
+        g.bossCrit=enemy.num("crit")
         g.bossMax=enemy.num("hp",30000);g.boss=g.bossMax
         g.armor=enemy.num("ar");g.attack=enemy.num("dmg",450)
         g.pierce=p.num("arp");g.piercePct=p.num("arp_p")

@@ -129,6 +129,7 @@ struct Lobby:View {
             Picture(art.card(id),small:true).frame(width:44,height:50)
             Text(id==1207 ? "Nội tại" : (card.isEmpty ? "Ghép đá":Technique(id:id).title)).foregroundColor(.yellow)
         }
+        if level==13 && [193,383].contains(id){Text("Thưởng cấp 13 • +1.000 HP và +20 Kiếm").foregroundColor(ice)}
         if !card.isEmpty {
             Text("\(game.mp) mana • \(game.ap) nộ • Hồi \(game.cool) lượt").foregroundColor(ice)
             if level<card.num("r_lv"){Text("Mở kỹ năng ở cấp 13").foregroundColor(.orange)}
@@ -185,6 +186,7 @@ struct Lobby:View {
         VStack(alignment:.leading,spacing:7) {
             Text("Vào trận • \(game.hp) HP • \(game.sword) Kiếm • \(game.defense) Giáp").foregroundColor(.yellow)
             Text("Chọn hỗ trợ trong Kho Pet.").font(.caption)
+            if support==id {Text("Hãy chọn Pet hỗ trợ khác Pet chính.").foregroundColor(.yellow)}
             if support>0 {Button(petName(support)+" ×"){support=0}}
             Stepper("Linh Thú • Cấp \(tier)",value:$tier,in:1...3)
             Button("Bỏ Linh Thú"){spirit=0}

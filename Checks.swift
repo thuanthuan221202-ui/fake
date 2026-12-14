@@ -5,6 +5,19 @@
     precondition(World.values(193,13,0)==[2062,1294,311,0,597,89,53,89,89])
     precondition(World.campaign.count==199 && World.fairy.count==266)
     for id in World.pets.keys {let g=Combat.match(id,World.cap(id),World.rank(id),[:],0,0,1,"",false); precondition(g.hp>0)}
+    precondition(World.values(3010,12,4)==[3818,1291,375,10,464,464,464,851,464])
+    precondition(World.values(2002,12,2)==[3176,1253,255,8,350,736,350,350,350])
+    precondition(World.values(383,13,0)==[2094,1319,260,0,178,178,250,500,89])
+    precondition(World.chance(2,7,3)==100 && World.chance(11,6,1)<1)
+    for enemy in World.campaign+World.fairy {
+        var g=Combat.match(3027,12,4,enemy,193,1,3,"",false)
+        let hp=g.maxHP
+        g.gain(5)
+        precondition(g.maxHP==hp+12500 && g.boss>0)
+        g.gain(200)
+        precondition(g.stacks==100)
+        _=g.receive(g.attack)
+    }
     for stars in 1...4 {
         var f = Combat(stars: stars)
         f.rage = 99
