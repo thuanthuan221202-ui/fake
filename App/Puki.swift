@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main struct PukiOffline:App {
-    var body:some Scene { WindowGroup { Lobby().preferredColorScheme(.dark) } }
+    var body:some Scene { WindowGroup { Offline().ignoresSafeArea().statusBarHidden().preferredColorScheme(.dark) } }
 }
 
 struct Lobby:View {

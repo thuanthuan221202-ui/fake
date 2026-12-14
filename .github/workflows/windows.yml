@@ -44,4 +44,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$env:GITHUB_REF_NAME" PukiOffline-Win64.zip SHA256.txt --verify-tag --title "PukiOffline 1.1 • Windows x64" --notes "Bản thử nghiệm cho Windows 10/11 64-bit. Giải nén toàn bộ rồi chạy PukiOffline.exe. F11 bật toàn màn hình. Ứng dụng chưa ký số, sử dụng dữ liệu 1.1 và luật mô phỏng ngoại tuyến."
+          gh release create "$env:GITHUB_REF_NAME" PukiOffline-Win64.zip SHA256.txt --verify-tag --title "PukiOffline 1.2 • Windows x64" --notes "Bản thử nghiệm cho Windows 10/11 64-bit. Giải nén toàn bộ rồi chạy PukiOffline.exe. F11 bật toàn màn hình. Ứng dụng chưa ký số, sử dụng bố cục sảnh Unity và luật mô phỏng ngoại tuyến."

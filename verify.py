@@ -29,8 +29,11 @@ assert len(json.loads(z.read(v+'frames.json')))==1593
 assert 'INCREASE_CRIT_3007' in json.loads(z.read(v+'effects.json'))
 assert z.read(root+'PukiOffline')[:4]==bytes.fromhex('cffaedfe')
 print('SKILLS VERIFIED',len(skills), 'IPA bytes',__import__('os').stat(z.filename).st_size)
-assert info['CFBundleShortVersionString']=='1.1'
+assert info['CFBundleShortVersionString']=='1.2'
 for key,count in [('roster',463),('lore',47),('campaign',199),('fairy',266),('spirits',5),('glossary',75),('wardrobe',2)]:
  raw=z.read(v+key+'.json')
  assert len(json.loads(raw))==count and b'$oid' not in raw and b'"_id"' not in raw
  print(key,count)
+for item in ['index.html','play.js','style.css']:
+ assert b'pukiasset:' in z.read(v+'web/'+item)
+assert len(json.loads(z.read(v+'layout.json'))['islands'])==50
