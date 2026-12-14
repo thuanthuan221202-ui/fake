@@ -1,0 +1,7 @@
+﻿scene,name,objects,gameObjects,monoBehaviours
+level0,BootScene,100,23,31
+level1,Login,14,3,3
+level2,QuangTruong,9525,2062,3213
+level3,battleScene,8,1,2
+level4,HomeScene,2276,506,852
+level5,PokyHomeScene,1671,365,641

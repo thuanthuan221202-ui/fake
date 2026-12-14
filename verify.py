@@ -3,10 +3,11 @@ z=zipfile.ZipFile('PetOffline-unsigned.ipa')
 base='Payload/PetOffline.app/'
 v=base+'Vault/'
 p=plistlib.loads(z.read(base+'Info.plist'))
+assert p["MinimumOSVersion"]=="16.1"
 print(p['MinimumOSVersion'],p['UISupportedInterfaceOrientations'],p['CFBundleShortVersionString'])
 assert all('Landscape' in x for x in p['UISupportedInterfaceOrientations'])
 items=json.loads(z.read(v+'library.json'))
-assert len(set(a['id'] for a in items))==len(items)==14917
+assert len(set(a['id'] for a in items))==len(items)==14923
 files=collections.defaultdict(list)
 for a in items:files[a['loc'][0]].append(a)
 for line in z.read(v+'checksums.txt').decode().splitlines():
