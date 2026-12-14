@@ -11,7 +11,7 @@ struct Gallery:View {
     @State private var nonce=0
     @State private var special=false
     let groups=["Pet","Ảnh","Nhạc"]
-    let pics=art.files.keys.filter{!$0.hasPrefix("music_") && !$0.hasPrefix("flash_")}.sorted()
+    let pics=art.files.keys.filter{!$0.hasPrefix("music_")}.sorted()
     let sounds=art.files.keys.filter{$0.hasPrefix("music_")}.sorted()
     var keys:[String] {
         let v=mode==0 ? art.pets.filter{!special || art.skills[String($0)] != nil}.map{String($0)} : (mode==1 ? pics:sounds)
