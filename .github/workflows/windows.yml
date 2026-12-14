@@ -1,0 +1,46 @@
+name: PukiOffline Windows
+on:
+  push:
+    tags: ['pukiwo-win-*']
+permissions:
+  contents: write
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify data and Windows runtime
+        run: |
+          python checkmedia.py
+          if ($LASTEXITCODE) {throw 'Invalid assets'}
+          curl.exe -fL --retry 3 -o runtime.zip https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-win32-x64.zip
+          if ((Get-FileHash runtime.zip).Hash -ne '911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82') {throw 'Unexpected runtime digest'}
+          7z x runtime.zip -oPukiOffline -y | Out-Null
+          if ($LASTEXITCODE) {throw 'Runtime failed'}
+          Rename-Item PukiOffline/electron.exe PukiOffline.exe
+          Copy-Item Windows/README.txt PukiOffline/
+          Move-Item Windows PukiOffline/resources/app
+          Move-Item Vault PukiOffline/resources/app/Vault
+      - name: Run Windows executable and exercise gameplay
+        run: |
+          $proc = Start-Process -FilePath "$pwd/PukiOffline/PukiOffline.exe" -ArgumentList '--self-test' -PassThru
+          if (!$proc.WaitForExit(100000)) { throw 'App timed out' }
+          Get-Content test-result.txt
+          if ($proc.ExitCode -ne 0 -or !(Get-Content test-result.txt | ConvertFrom-Json).ok) {throw 'Smoke test failed'}
+      - name: Create and verify portable ZIP
+        run: |
+          7z a -tzip -mx=1 PukiOffline-Win64.zip PukiOffline | Out-Null
+          if ($LASTEXITCODE) {throw 'Archive failed'}
+          7z t PukiOffline-Win64.zip
+          if ($LASTEXITCODE) {throw 'Archive failed verification'}
+          $hash = (Get-FileHash PukiOffline-Win64.zip).Hash.ToLower()
+          "$hash  PukiOffline-Win64.zip" | Set-Content -Encoding ascii SHA256.txt
+          Get-Content SHA256.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" PukiOffline-Win64.zip SHA256.txt --verify-tag --title "PukiOffline 1.1 • Windows x64" --notes "Bản thử nghiệm cho Windows 10/11 64-bit. Giải nén toàn bộ rồi chạy PukiOffline.exe. F11 bật toàn màn hình. Ứng dụng chưa ký số, sử dụng dữ liệu 1.1 và luật mô phỏng ngoại tuyến."
