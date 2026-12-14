@@ -2,7 +2,7 @@ name: PukiOffline iOS
 on:
   push:
     branches: [pukiwo-offline-ios]
-    paths-ignore: [".github/workflows/publish-ipa.yml", ".github/workflows/retry-ios.yml"]
+    paths-ignore: [".github/workflows/publish-ipa.yml", ".github/workflows/retry-ios.yml", "Portable/**", ".github/workflows/portable.yml"]
   workflow_dispatch:
 permissions:
   contents: write
