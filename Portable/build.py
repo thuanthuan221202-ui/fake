@@ -8,7 +8,7 @@ exe=root/'PukiOffline'
 run('clang','-target','arm64-apple-ios16.1','-fno-objc-arc','-fno-stack-protector','-O2','-c','Portable/main.m','-o','entry.o')
 # Resolve the exact external symbols required by the object against iOS public libraries.
 imports=subprocess.check_output(['llvm-nm','-u','entry.o']).decode().split()
-print(imports)
+print("iOS imports",imports)
 libs={'/usr/lib/libSystem.B.dylib':['dyld_stub_binder'],'/usr/lib/libobjc.A.dylib':[]}
 for symbol in imports:
  if symbol.startswith(('_objc_','__objc_','__NSConcrete')):key='/usr/lib/libobjc.A.dylib'
