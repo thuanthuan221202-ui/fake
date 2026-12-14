@@ -23,4 +23,4 @@ jobs:
           test "$(stat -c%s PukiOffline-unsigned.ipa)" = 913895212
           unzip -tq PukiOffline-unsigned.ipa
           sha256sum PukiOffline-unsigned.ipa
-          gh release create pukiwo-v1.0 PukiOffline-unsigned.ipa --target 4be1eb7b085e73bc7e10a00ecf34fb71201ad160 --title 'PukiOffline 1.0 • iPhone' --notes 'Bản thử nghiệm ngoại tuyến cho iOS 16.1 trở lên. IPA chưa ký. Cần ký trước khi cài. Một số kỹ năng và quy tắc chiến đấu được mô phỏng.'
+          gh release create pukiwo-v1.0 PukiOffline-unsigned.ipa --verify-tag --title 'PukiOffline 1.0 • iPhone' --notes 'Bản thử nghiệm ngoại tuyến cho iOS 16.1 trở lên. IPA chưa ký. Cần ký trước khi cài. Một số kỹ năng và quy tắc chiến đấu được mô phỏng.'
