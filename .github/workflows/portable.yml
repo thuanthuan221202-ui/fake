@@ -1,0 +1,26 @@
+name: PukiOffline iOS portable
+on:
+  push:
+    branches: [pukiwo-offline-ios]
+    paths: ['Portable/**', '.github/workflows/portable.yml']
+permissions:
+  contents: write
+jobs:
+  arm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and verify iOS arm64
+        run: |
+          export PATH="/usr/lib/llvm-18/bin:$PATH"
+          which ld64.lld || (sudo apt-get update && sudo apt-get install -y lld-18 llvm-18)
+          python3 checkmedia.py
+          python3 Portable/build.py
+          sha256sum PukiOffline-unsigned.ipa > SHA256.txt
+      - name: Publish preview IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create pukiwo-ios-1.2-preview PukiOffline-unsigned.ipa SHA256.txt --target "$GITHUB_SHA" --prerelease --title 'PukiOffline 1.2 • iPhone ARM64 • thử nghiệm' --notes 'Bản thử chưa ký, biên dịch chéo bằng LLVM cho iOS 16.1+. Chưa thử trên iPhone thật. Dùng luật mô phỏng ngoại tuyến.'
