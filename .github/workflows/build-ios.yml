@@ -18,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 checkmedia.py
-          xcrun swiftc App/Logic.swift Checks.swift -o check
+          xcrun swiftc App/Logic.swift App/World.swift Checks.swift -o check
           ./check
           command -v xcodegen || brew install xcodegen
           xcodegen generate
@@ -31,7 +31,7 @@ jobs:
           python3 verify.py
       - uses: actions/upload-artifact@v4
         with:
-          name: PukiOffline-1.0-unsigned
+          name: PukiOffline-1.1-unsigned
           path: PukiOffline-unsigned.ipa
           if-no-files-found: error
           compression-level: 0

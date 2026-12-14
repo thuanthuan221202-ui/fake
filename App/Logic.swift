@@ -84,21 +84,28 @@ struct Combat {
     var shield = 0
     var weaken = false
     var bubble = Bubble()
+    var hero=0,mp=100,ap=100,factor=5,crit=0,cool=0,wait=0,stun=0
+    var enabled=true,broken=false
+    var armor=0,attack=450,pierce=0,piercePct=0,bossReduction=0
+    var stackHP=0,stackATK=0,stackCap=0,stacks=0
+    var healing=100,energy=100,criticalBonus=150
+    mutating func gain(_ count:Int) {
+        let n=min(stackCap-stacks,count)
+        stacks+=n;maxHP+=n*stackHP;sword+=n*stackATK
+    }
     var won:Bool { boss == 0 }
     var ended:Bool { won || hp == 0 }
-    var ready:Bool { !ended && mana >= 100 && rage >= 100 }
+    var ready:Bool { enabled && !ended && wait==0 && mana >= mp && rage >= ap }
 
     init(level:Int=12,stars:Int=4,stage:Int=1) {
         self.stars = stars
-        maxHP = 3818 + (level-12)*160
-        hp = maxHP
-        sword = 1291 + (level-12)*52
-        defense = 375 + (level-12)*15
         bossMax = 30000 + (stage-1)*3500
         boss = bossMax
     }
     mutating func damageBoss(_ d:Int) -> Int {
-        let amount = min(boss,d)
+        let guardValue=max(0,armor*(100-piercePct)/100-pierce)
+        let raw=Int.random(in:0..<100)<crit ? d*criticalBonus/100:d
+        let amount=min(boss,max(0,raw*1000/(1000+guardValue)*(100-bossReduction)/100))
         boss -= amount
         return amount
     }
@@ -108,7 +115,7 @@ struct Combat {
         rage -= 100
         if yuki {
             if stars >= 3 {mana += 50; rage += 50}
-            bubble = Bubble(stars:stars)
+            bubble = Bubble(stars:max(1,stars))
         } else {
             shield += defense
         }
@@ -116,9 +123,9 @@ struct Combat {
     }
     mutating func collect(_ gems:[Int]) -> Int {
         let total = gems.reduce(0,+)
-        mana = min(250,mana + total*4 + gems[2]*12)
-        rage = min(250,rage + total*4 + gems[4]*12)
-        hp = min(maxHP,hp + gems[5]*145 + gems[0]*45)
+        mana = min(300,mana + (total*4 + gems[2]*12)*energy/100)
+        rage = min(300,rage + (total*4 + gems[4]*12)*energy/100)
+        hp = min(maxHP,hp + (gems[5]*145 + gems[0]*45)*healing/100)
         shield = min(maxHP,shield + gems[3]*120)
         return damageBoss(sword*(total + gems[1]*2)/3)
     }
@@ -177,7 +184,9 @@ struct Technique {
     func targets(_ selected:Set<Int>)->Set<Int> {
         var result=Set<Int>()
         for i in selected {
-            if rows { result.formUnion((i/8*8)..<(i/8*8+8)) }
+            if [3012,3014,3018,3027,200025].contains(id) {
+                for j in 0..<64 where i/8==j/8 || i%8==j%8 {result.insert(j)}
+            } else if rows { result.formUnion((i/8*8)..<(i/8*8+8)) }
             else if bomb {
                 for j in 0..<64 where abs(j/8-i/8)+abs(j%8-i%8)<=1 { result.insert(j) }
             } else {result.insert(i)}
@@ -188,10 +197,29 @@ struct Technique {
 extension Combat {
     mutating func skill(_ t:Technique,_ option:Int)->Int {
         guard ready else {return 0}
-        if t.id==3010 {return cast(yuki:true)}
-        mana-=100
-        rage-=100
-        var factor=5
+        if t.id==3010 {let d=cast(yuki:true);wait=cool;return d}
+        mana-=mp
+        rage-=ap
+        wait=cool
+        if t.id==2301 {
+            gain(1)
+            if option==1 {mana=min(300,mana+100)}
+            if option==2 {rage=min(300,rage+100)}
+            if option==3 {stun=1}
+            let extra=stars>=4 ? min(boss,500000)*(broken ? 10:5)/100:0
+            let amount=damageBoss((8-option)*sword+extra)
+            if option==2 {hp=min(maxHP,hp+amount/10)}
+            if stacks>=5 {hp=min(maxHP,hp+maxHP*(stacks>=20 ? 60:stacks>=10 ? 30:10)/100)}
+            return amount
+        }
+        if t.id==2005 {
+            let amount=damageBoss(7*sword)
+            hp=min(maxHP,hp+amount/10)
+            return amount
+        }
+        if t.id != 3027 {gain(1)}
+        if [3027,3029].contains(t.id) && stacks>=10 {hp=min(maxHP,hp+maxHP/5)}
+        var factor=self.factor
         if t.cards {
             if option==1 {factor=8}
             if option==2 {hp=min(maxHP,hp+maxHP/2)}
@@ -200,8 +228,8 @@ extension Combat {
             switch t.id {
             case 2001:factor=3*option
             case 3011,3015,3017,3019,3021,3023,3025,3033:
-                hp=min(maxHP,hp+maxHP/5);mana+=40
-                if t.id==3011 {rage+=40}
+                hp=min(maxHP,hp+maxHP/5);mana=min(300,mana+40)
+                if t.id==3011 {rage=min(300,rage+40)}
             case 403,2005:hp=min(maxHP,hp+maxHP*3/10)
             case 196,1125:weaken=true
             default:if t.count==0 {shield+=defense}

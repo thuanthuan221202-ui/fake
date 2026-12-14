@@ -1,5 +1,10 @@
 @main struct Checks {
  static func main() {
+    precondition(World.pets.count==463 && World.lore.count==47)
+    precondition(World.values(22003,12,0)==[1909,1145,159,6,105,108,175,210,70])
+    precondition(World.values(193,13,0)==[2062,1294,311,0,597,89,53,89,89])
+    precondition(World.campaign.count==199 && World.fairy.count==266)
+    for id in World.pets.keys {let g=Combat.match(id,World.cap(id),World.rank(id),[:],0,0,1,"",false); precondition(g.hp>0)}
     for stars in 1...4 {
         var f = Combat(stars: stars)
         f.rage = 99
@@ -19,7 +24,7 @@
         precondition(t.targets(chosen).count==8*t.count)
     }
     precondition(Technique(id:3005).targets([0]) == Set([0,1,8]))
-    precondition(Technique(id:3018).targets([9]).count==5)
+    precondition(Technique(id:3018).targets([9]).count==15)
     var f=Combat()
     precondition(f.skill(Technique(id:2001),3)==9*1291)
     precondition(!f.ready)

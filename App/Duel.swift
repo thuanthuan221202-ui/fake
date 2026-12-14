@@ -46,11 +46,11 @@ struct Duel:View {
                     Spacer()
                     HStack(spacing:6){
                         Button("Về nhà"){leave(game.won)}.disabled(busy)
-                        Text(message).font(.system(size:13,weight:.bold)).lineLimit(2)
+                        Text(message + (game.stacks>0 ? " • +"+String(game.stacks):"")).font(.system(size:13,weight:.bold)).lineLimit(2)
                             .minimumScaleFactor(0.7).frame(maxWidth:.infinity).panel()
                         if !game.ended {
                             Button("Gợi ý"){if let p=board.best(){chosen=p[0];message="Đổi ô sáng sang "+(p[1]==p[0]+1 ? "phải":"dưới")}}.disabled(!canPlay || picking)
-                            Button(picking ? "Hủy":technique.title) {activate()}
+                            Button(picking ? "Hủy" : (!game.enabled ? "Đánh thường" : game.wait>0 ? "Hồi • "+String(game.wait) : technique.title)) {activate()}
                                 .buttonStyle(Jewel(gold:true)).opacity(game.ready ? 1:0.45)
                                 .disabled(!canPlay || !game.ready)
                         }
@@ -61,9 +61,9 @@ struct Duel:View {
                         if technique.cards {
                             Text("Chọn thẻ").bold()
                             HStack {
-                                Button("8 Kiếm"){fire(1)}
-                                Button("Hồi máu"){fire(2)}
-                                Button("Giáp"){fire(3)}
+                                Button(id==2301 ? "Xanh • 7":"8 Kiếm"){fire(1)}
+                                Button(id==2301 ? "Đỏ • 6":"Hồi máu"){fire(2)}
+                                Button(id==2301 ? "Vàng • 5":"Giáp"){fire(3)}
                             }
                         } else {
                             Text("Canh lực").bold()
@@ -111,8 +111,8 @@ struct Duel:View {
             Text((right ? "Boss • ":"")+petName(p)).font(.system(size:14,weight:.black)).shadow(radius:2)
             meter("HP",right ? game.boss:game.hp,right ? game.bossMax:game.maxHP,.green)
             if !right {
-                meter("Mana",game.mana,250,.blue)
-                meter("Nộ",game.rage,250,.orange)
+                meter("Mana",game.mana,300,.blue)
+                meter("Nộ",game.rage,300,.orange)
             } else {
                 Text(game.bubble.remaining>0 ? "Phản \(game.bubble.percent)% • \(game.bubble.remaining) lượt":"").font(.caption.bold()).frame(height:30)
             }
@@ -207,6 +207,7 @@ struct Duel:View {
             let damage:Int
             if let p=pair {
                 let gems=await resolve(p)
+                game.wait=max(0,game.wait-1)
                 damage=game.collect(gems)
             } else {
                 var total=game.skill(technique,option)
@@ -214,6 +215,7 @@ struct Duel:View {
                 picks=[]
                 if !marked.isEmpty {
                     let gems=await resolve([],initial:marked)
+                    if id==3027 {game.gain(gems[2])}
                     total+=game.collect(gems)
                 }
                 damage=total
@@ -223,7 +225,7 @@ struct Duel:View {
             message=(pair==nil && id==3010 ? "7 Kiếm":"Tấn công")+"  −\(damage) HP"
             try? await Task.sleep(nanoseconds:1_350_000_000)
             action=""
-            if !game.won,let p=board.best(){
+            if game.stun>0 {game.stun-=1;message="Choáng • Bạn đi tiếp"} else if !game.won,let p=board.best(){
                 enemy=true
                 message="Lượt boss"
                 art.play("turn")
@@ -231,7 +233,8 @@ struct Duel:View {
                 let gems=await resolve(p)
                 serial+=1
                 action="att_1"
-                let result=game.receive(430+min(1400,gems.reduce(0,+)*39))
+                let raw=game.attack*(5+gems.reduce(0,+)+gems[1])/7
+                let result=game.receive(raw)
                 message="Mất \(result.loss) HP • Phản \(result.reflected) ST"
                 try? await Task.sleep(nanoseconds:1_350_000_000)
                 action=""

@@ -14,8 +14,8 @@ struct Gallery:View {
     let pics=art.files.keys.filter{!$0.hasPrefix("music_")}.sorted()
     let sounds=art.files.keys.filter{$0.hasPrefix("music_")}.sorted()
     var keys:[String] {
-        let v=mode==0 ? art.pets.filter{!special || art.skills[String($0)] != nil}.map{String($0)} : (mode==1 ? pics:sounds)
-        return q.isEmpty ? v : v.filter{$0.localizedCaseInsensitiveContains(q) || ($0=="3010" && "MG Yuki".localizedCaseInsensitiveContains(q))}
+        let v=mode==0 ? art.pets.filter{!special || World.pet($0)["card"] != nil}.map{String($0)} : (mode==1 ? pics:sounds)
+        return q.isEmpty ? v : v.filter{$0.localizedCaseInsensitiveContains(q) || (mode==0 && petName(Int($0) ?? 0).localizedCaseInsensitiveContains(q))}
     }
     var body:some View {
         VStack {
@@ -37,7 +37,7 @@ struct Gallery:View {
                                 VStack(spacing:3){
                                     if mode==2 {Image(systemName:"waveform.circle.fill").font(.title)}
                                     else {Picture(mode==0 ? art.card(Int(k) ?? 3010):k,small:true).frame(height:57)}
-                                    Text(k=="3010" ? "MG Yuki":k).lineLimit(1).font(.caption2)
+                                    Text(mode==0 ? petName(Int(k) ?? 0):k).lineLimit(1).font(.caption2)
                                 }.frame(maxWidth:.infinity).padding(3).background(navy.opacity(0.7),in:RoundedRectangle(cornerRadius:9))
                             }.buttonStyle(.plain)
                         }
@@ -56,7 +56,8 @@ struct Gallery:View {
                         }.buttonStyle(.bordered)
                         HStack {
                             Button("Chọn Pet"){hero=pet;dismiss()}
-                            Button("Chọn boss"){boss=pet;dismiss()}
+                            Button("Hỗ trợ"){UserDefaults.standard.set(pet,forKey:"support");dismiss()}
+                            Button("Boss"){boss=pet;dismiss()}
                         }
                     } else if selected.isEmpty {Text(mode==1 ? "Chọn một ảnh":"Chọn một âm thanh")}
                     else {
