@@ -10,7 +10,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Test and build unsigned iPhone app
@@ -29,9 +29,10 @@ jobs:
           test -f Payload/PetOffline.app/pet1678.png
           test -f Payload/PetOffline.app/tile2.png
           ditto -c -k --keepParent Payload PetOffline-unsigned.ipa
+          python3 verify.py
       - uses: actions/upload-artifact@v4
         with:
-          name: PetOffline-unsigned
+          name: PetOffline-0.3-unsigned
           path: PetOffline-unsigned.ipa
           if-no-files-found: error
           retention-days: 7

@@ -42,6 +42,12 @@ struct Arena: View {
     @State private var hit = false
     @State private var summary = ""
     @State private var number = ""
+    @State private var browsing = false
+    @AppStorage("bg") var bg = ""
+    @AppStorage("heroArt") var heroArt = ""
+    @AppStorage("bossArt") var bossArt = ""
+    @AppStorage("music") var music = ""
+    @AppStorage("card") var card = 4
     @State private var picker = false
     @State private var query = ""
     @State private var boost = 0
@@ -61,7 +67,7 @@ struct Arena: View {
             let wing = (w-side)/2
             ZStack {
                 Color.blue.ignoresSafeArea()
-                Image("arena").resizable().ignoresSafeArea()
+                Vault.shared.chosen(bg,fallback:"arena").resizable().ignoresSafeArea()
                 ForEach([false,true],id:\.self) { right in
                     fighter(right,wing,h).position(x:right ? w-wing/2 : wing/2,y:h/2)
                 }
@@ -77,6 +83,9 @@ struct Arena: View {
                     }
                 }
                 if effect {
+                    FrameStrip(card:enemy ? 9 : card)
+                        .scaleEffect(x:enemy ? -1:1,y:1).frame(width:w*0.85,height:h*0.9)
+
                     Text(summary).font(.title2.bold()).padding(9).background(hue,in:Capsule())
                         .position(x:w/2,y:h*0.25)
                     Circle().fill(RadialGradient(colors:[.white,.cyan,.blue.opacity(0)],center:.center,startRadius:2,endRadius:h*0.14))
@@ -98,9 +107,16 @@ struct Arena: View {
             }.frame(width:w,height:h)
         }
         .foregroundColor(.white)
+        .overlay(alignment:.topLeading) {
+            Button("Thư viện") { browsing = true }
+                .font(.caption.bold()).padding(6).background(hue,in:Capsule()).padding(.top,67)
+                .disabled(locked)
+        }
+        .onAppear { if !UserDefaults.standard.bool(forKey:"quiet") { Vault.shared.loop(music) } }
+        .fullScreenCover(isPresented:$browsing) { Library { browsing=false } }
         .sheet(isPresented:$picker) { collection }
         .onReceive(clock) { _ in
-            guard !locked && !over && !picker && phase == .active else { return }
+            guard !locked && !over && !picker && !browsing && phase == .active else { return }
             toast = ""
             time -= 1
             if (enemy && time <= 12) || time <= 0 {
@@ -115,7 +131,7 @@ struct Arena: View {
         return ZStack {
             Circle().stroke(right ? Color.purple : .cyan,lineWidth:3).shadow(color:.white,radius:4)
                 .frame(width:w*0.95).offset(y:h*0.06)
-            Image(art(id)).resizable().scaledToFit().frame(width:w*0.97,height:h*0.68)
+            Vault.shared.chosen(right ? bossArt : heroArt,fallback:art(id)).resizable().scaledToFit().frame(width:w*0.97,height:h*0.68)
                 .scaleEffect(x:right ? -1:1,y:1)
                 .offset(x:hit && enemy != right ? (right ? 9:-9) : 0,y:h*0.06)
                 .animation(.spring(),value:hit)
@@ -193,6 +209,7 @@ struct Arena: View {
                     ForEach((artIDs+catalog.filter { !artIDs.contains($0) }).filter { query.isEmpty || String($0).contains(query) },id:\.self) { id in
                         Button {
                             pet = id
+                            heroArt = ""
                             picker = false
                         } label: {
                             VStack {
@@ -219,8 +236,9 @@ struct Arena: View {
     }
     func play(_ a:Int,_ b:Int) {
         selected = nil
-        guard board.valid(a,b) else { toast = "Chưa ghép được 3 ô"; return }
+        guard board.valid(a,b) else { Vault.shared.fx("swap_bad"); toast = "Chưa ghép được 3 ô"; return }
         locked = true
+        Vault.shared.fx("swap")
         toast = ""
         board.cells.swapAt(a,b)
         Task { @MainActor in
@@ -233,6 +251,7 @@ struct Arena: View {
                     sums[v%10] += v/10
                 }
                 hidden = group
+                Vault.shared.fx("combo")
                 try? await Task.sleep(nanoseconds:240_000_000)
                 board.clear(group)
                 hidden = []
@@ -255,11 +274,13 @@ struct Arena: View {
                 boost = 0
                 if boss.hp == 0 { wins += 1 }
             }
+            Vault.shared.fx("hit_heavy")
             number = "−" + damage.formatted()
-            try? await Task.sleep(nanoseconds:1_100_000_000)
+            try? await Task.sleep(nanoseconds:1_400_000_000)
             number = ""
             effect = false
             hit = false
+            if over { Vault.shared.fx(hero.hp == 0 ? "defeat":"victory") }
             enemy.toggle()
             time = 14
             toast = enemy ? "LƯỢT CỦA BOSS" : "LƯỢT CỦA BẠN"
