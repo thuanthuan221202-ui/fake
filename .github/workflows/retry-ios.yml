@@ -1,4 +1,4 @@
-name: PukiOffline iOS ARM
+name: PukiOffline iOS Apple Silicon
 on:
   push:
     branches: [pukiwo-offline-ios]
