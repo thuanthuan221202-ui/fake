@@ -24,13 +24,14 @@ app.whenReady().then(async()=>{
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
  win.webContents.on('will-navigate',e=>e.preventDefault())
  win.webContents.on('before-input-event',(_,i)=>{if(i.type=='keyDown'&&i.key==='F11')win.setFullScreen(!win.isFullScreen())})
+ if(test)win.webContents.on('console-message',(_,details)=>fs.appendFileSync('console.log',String(details.message)+'\n'))
  await win.loadURL('puki://local/index.html')
  if(test){
   try{
-   const result=await win.webContents.executeJavaScript('window.smoke()')
+   const result=await win.webContents.executeJavaScript(`(async()=>{try{return await window.smoke()}catch(e){return {ok:false,detail:String(e),trace:e.stack,ui:document.body.innerText.slice(0,380)}}})()`)
    fs.writeFileSync(path.join(process.cwd(),'test-result.txt'),JSON.stringify(result))
    app.exit(result.ok?0:1)
-  }catch(e){fs.writeFileSync('test-result.txt',String(e));app.exit(1)}
+  }catch(e){fs.writeFileSync('test-result.txt',JSON.stringify([String(e),e.stack,e]));app.exit(1)}
  }
 })
 app.on('window-all-closed',()=>app.quit())

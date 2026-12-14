@@ -297,8 +297,8 @@ window.smoke=async()=>{
  check(db.pets.length===473&&db.roster.length===463&&db.fairy.length+db.campaign.length===465)
  check(stats(3010,[12,4]).join()==='3818,1291,375,10,464,464,464,851,464')
  check(stats(22003,[12,0])[0]===1909)
- s.id=3010;s.mode=0;s.foe=2301;s.support=0;s.mute=true;home()
- await $('.sprite').decode();click('pets');check($('.grid').childElementCount===473);click('filter');check($('.grid').childElementCount===47);click('pet3010');only=false
+ s.id=3010;s.mode=0;s.foe=2301;s.support=0;s.mute=true;s.tier=3;s.spirit=2;home()
+ const fixed=new Image();fixed.src=$('.sprite').src;await fixed.decode();click('pets');check($('.grid').childElementCount===473);click('filter');check($('.grid').childElementCount===47);click('pet3010');only=false
  click('tab1');click('reset');click('up');check(profile(3010)[0]===2);click('max');click('tab3');click('lt1');click('tab2');click('mode1');s.cam=179;home();click('start')
  check(g.boss===443322&&document.querySelectorAll('.cell').length===64)
  await $('.cell img').decode();click('hint');let [i,j]=selection;selection=[];clickCell(i);await clickCell(j);check(!g.busy&&g.boss<443322);if(!g.done){await turn(null);check(g.cd===2)}

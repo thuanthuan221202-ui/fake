@@ -28,6 +28,7 @@ jobs:
         run: |
           $proc = Start-Process -FilePath "$pwd/PukiOffline/PukiOffline.exe" -ArgumentList '--self-test' -PassThru
           if (!$proc.WaitForExit(100000)) { throw 'App timed out' }
+          if (Test-Path console.log) { Get-Content console.log -Tail 15 }
           Get-Content test-result.txt
           if ($proc.ExitCode -ne 0 -or !(Get-Content test-result.txt | ConvertFrom-Json).ok) {throw 'Smoke test failed'}
       - name: Create and verify portable ZIP
