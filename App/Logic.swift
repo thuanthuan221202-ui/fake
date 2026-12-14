@@ -131,7 +131,8 @@ struct Combat {
         mana = min(300,mana + (total*4 + gems[2]*12)*energy/100)
         rage = min(300,rage + (total*4 + gems[4]*12)*energy/100)
         let mult=afflicted>0 ? (100-healCut):100
-        let restored=(gems[5]*145+gems[0]*45)*healing*mult/10000
+        let baseHeal=gems[5]*145+gems[0]*45
+        let restored=baseHeal*healing*mult/10000
         hp=min(maxHP,hp+restored)
         if hero==3021 && total>=5 {gain(1)}
         if [3025,3033].contains(hero) {gain(gems.filter{$0>0}.count)}

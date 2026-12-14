@@ -27,7 +27,7 @@ enum World {
     static func values(_ id:Int,_ level:Int,_ stars:Int)->[Int] {
         let p=pet(id), n=Double(max(0,min(level,cap(id))-1)), s=Double(min(rank(id),max(0,stars)))
         let growth=pow(1.1+n/1000,n)
-        let base=[p.num("hp",600),p.num("dmg",360),p.num("ar",50),p.num("crit",2)]+["m","e","w","f","g"].map{p.obj("resist").num($0)}
+        let base:[Int]=[p.num("hp",600),p.num("dmg",360),p.num("ar",50),p.num("crit",2)]+["m","e","w","f","g"].map{p.obj("resist").num($0)}
         let rate=[1.06,1.01,1.07,1.01,1.05,1.05,1.05,1.05,1.05]
         return base.indices.map{ j -> Int in
             let mul=Int((growth*pow(rate[j],s)*1000).rounded())
