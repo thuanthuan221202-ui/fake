@@ -2,6 +2,7 @@ name: PukiOffline iOS
 on:
   push:
     branches: [pukiwo-offline-ios]
+    paths-ignore: [".github/workflows/publish-ipa.yml"]
   workflow_dispatch:
 permissions:
   contents: read
