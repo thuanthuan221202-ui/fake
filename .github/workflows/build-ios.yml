@@ -25,6 +25,9 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/PetOffline.app Payload/
           test -x Payload/PetOffline.app/PetOffline
           plutil -lint Payload/PetOffline.app/Info.plist
+          test -f Payload/PetOffline.app/arena.png
+          test -f Payload/PetOffline.app/pet1678.png
+          test -f Payload/PetOffline.app/tile2.png
           ditto -c -k --keepParent Payload PetOffline-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:

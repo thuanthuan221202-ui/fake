@@ -1,6 +1,6 @@
-# Đảo sao • iPhone iOS 16.1+
-Bản thử SwiftUI ngoại tuyến. Chọn Pet ở dưới bàn, ghép từ ba ô theo hàng hoặc cột để hạ boss trong 12 lượt. Lựa chọn Pet và số trận thắng lưu trên máy.
+# PetOffline 0.2 • iPhone iOS 16.1+
+Bản thử SwiftUI ngoại tuyến. Xoay ngang, vuốt hai ô kề nhau hoặc chạm lần lượt. Thử vuốt ô lửa thứ ba hàng hai sang phải để ghép ba ô sét tổng 11. Hết 14 giây máy chọn hộ. Boss chọn nước có tổng hệ số cao nhất. Chọn Pet bằng nút bên trái. Thanh dưới có hồi HP, năng lượng, giáp miễn phí và cường hóa khi đầy thanh vàng.
 
-605 mã lấy từ tên gói petsremote trong catalog Windows 1.7.4-b19. Hình, sức mạnh và luật chơi mô phỏng. Vàng và kim cương hiển thị vô hạn, mọi lựa chọn miễn phí. Chưa có cửa hàng, nâng cấp, đồ họa hay kỹ năng gốc.
+Bàn đầu và trình tự đánh dựa trên video. Nền, 6 ô và 81 hình Pet từ gói Windows được cung cấp. 605 mã danh mục và 2 hình có mã ngoài danh mục. Mã thiếu ảnh dùng hình tạm. Hai nhân vật, kỹ năng, hồi máu, sát thương, AI và thời gian hiệu ứng là mô phỏng. Không có cửa hàng, vàng và kim cương hiển thị vô hạn. Lưu Pet và số trận thắng trên thiết bị.
 
-Khi đẩy mã lên nhánh pet-offline-ios, mở Actions và chọn lượt chạy PetOffline iOS. Job dùng thời lượng macOS, chạy thử 100 nước đi rồi build. Tải artifact PetOffline-unsigned và giải nén. IPA chưa ký cần được ký với chứng chỉ và hồ sơ cấp phép phù hợp thiết bị trước khi cài. Không cần đưa khóa ký vào kho.
+Nhánh pet-offline-ios tự build khi push. Tải artifact PetOffline-unsigned từ Actions, giải nén và ký IPA phù hợp thiết bị trước khi cài.
