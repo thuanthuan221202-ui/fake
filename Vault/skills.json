@@ -1,0 +1,452 @@
+{
+  "84": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "146": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "193": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "196": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,destroyMp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "248": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "320": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "355": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "383": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "403": {
+    "callbacks": [
+      "<>4__this,heal,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "801": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "1125": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,destroyAp,listUser,<>9__1"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "1128": {
+    "callbacks": [
+      "isReturnDmg,<>4__this,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "2001": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [
+      "OnEnable,FixedUpdate,SetUserAttack,StopAndGetValue,Run,Active,OnDisable,.ctor,<Run>b__18_0,<Run>b__18_1",
+      "transformPoint,userController,Card,OnActive,min,max,isRunning,speed,txtTimer,localpos,direction,timer,maxTime,timerComponent"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": true
+  },
+  "2002": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "2005": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "2007": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "2008": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": true
+  },
+  "2301": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,haveMp,regenMp,haveAp,regenAp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,destroyMp,listUser,<>9__1"
+    ],
+    "controls": [
+      "OnChosenCard_Editor,SetUserAttack,Run,Active,.ctor,<Run>b__14_0,<Run>b__14_1",
+      "Card,OnActive,isRunning,txtTimer,txtMpYellow,txtApYellow,timerComponent,maxTime,cardType,userController,costMpYellow,costApYellow"
+    ],
+    "afterSwap": true,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3001": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [
+      "Awake,onHandleSelected,SetUserAttack,Run,Active,OnDisable,.ctor,<Run>b__12_0,<Run>b__12_1",
+      "rowSelects,txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,listSelected"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": true
+  },
+  "3004": {
+    "callbacks": [
+      "<>4__this,clone"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3005": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActiveBomb,ShowActive,Active,OnDisable,.ctor,<Run>b__17_0,<Run>b__17_1",
+      "txtTimer,txtDesc,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3007": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActive,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3008": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetUserAttack,Run,Active,OnDisable,.ctor,<Run>b__12_0,<Run>b__12_1",
+      "rowSelects,txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,listSelected"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3010": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,haveMp,regenMp,haveAp,regenAp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3011": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,haveMp,regenMp,haveAp,regenAp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3012": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActive,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3013": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,listUser"
+    ],
+    "controls": [
+      "OnChosenCard_Editor,SetUserAttack,getCountFromStatus,Run,Active,.ctor,<Run>b__17_0,<Run>b__17_1",
+      "Card,OnActive,isRunning,txtTimer,txtMpSkill_3,txtApSkill_3,txtCount,timerComponent,maxTime,cardType,userController,costMpSkill3,costApSkill3,cdSkill3"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3014": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActive,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3015": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": true,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3016": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActive,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3017": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "3018": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActiveBomb,ShowActive,Active,OnDisable,.ctor,<Run>b__17_0,<Run>b__17_1",
+      "txtTimer,txtDesc,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3019": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "3021": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": true,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "3023": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "3025": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": true,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3027": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActive,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "3029": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActive,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "3031": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [
+      "OnChosenCard_Editor,SetUserAttack,Run,Active,.ctor,<Run>b__10_0,<Run>b__10_1",
+      "Card,OnActive,isRunning,txtTimer,timerComponent,maxTime,cardType,userController"
+    ],
+    "afterSwap": false,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "3033": {
+    "callbacks": [
+      "haveHeal,<>4__this,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [],
+    "afterSwap": true,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "3081": {
+    "callbacks": [
+      "<>4__this,haveHeal,heal,haveMp,regenMp,isReturnDmg,dmg,isCrit,haveHealOp,vHealOp,listUser"
+    ],
+    "controls": [
+      "Awake,onHandleSelected,SetUserAttack,Run,Active,OnDisable,.ctor,<Run>b__12_0,<Run>b__12_1",
+      "rowSelects,txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,listSelected"
+    ],
+    "afterSwap": false,
+    "inTurn": true,
+    "collectFX": false
+  },
+  "200021": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActiveBomb,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listBombPrepare"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "200022": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": true
+  },
+  "200023": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "200024": {
+    "callbacks": [
+      "<>4__this,prefab"
+    ],
+    "controls": [
+      "Awake,onHandleSelected,SetUserAttack,Run,Active,OnDisable,.ctor,<Run>b__12_0,<Run>b__12_1",
+      "rowSelects,txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,listSelected"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  },
+  "200025": {
+    "callbacks": [],
+    "controls": [
+      "Awake,onHandleSelected,SetData,onHandleClickDiamond,checkExist,Run,ShowActive,Active,OnDisable,.ctor,<Run>b__16_0,<Run>b__16_1",
+      "txtTimer,OnActive,Card,timerComponent,isRunning,maxTime,maxRow,userController,gameMain,listSelected,listSelectEffect"
+    ],
+    "afterSwap": false,
+    "inTurn": false,
+    "collectFX": false
+  }
+}
